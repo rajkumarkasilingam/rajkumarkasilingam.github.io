@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. K. Rajkumar | Rubber Technologist & Polymer Nanocomposite Expert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0a1628;
+            --navy-light: #132039;
+            --navy-mid: #1a2d4d;
+            --gold: #4a9eff;
+            --gold-light: #7ab8ff;
+            --gold-dim: rgba(74, 158, 255, 0.15);
+            --white: #f0f0f0;
+            --white-dim: rgba(240, 240, 240, 0.7);
+            --accent: #3b82f6;
+            --accent-dim: rgba(59, 130, 246, 0.12);
+            --section-gap: 100px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 22, 40, 0.85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(74, 158, 255, 0.12);
+            transition: background 0.3s;
+        }
+        .nav-inner {
+            max-width: 1200px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 32px; height: 68px;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem; font-weight: 700; color: var(--gold);
+            text-decoration: none; letter-spacing: 0.5px;
+        }
+        .nav-links { display: flex; gap: 8px; list-style: none; }
+        .nav-links a {
+            color: var(--white-dim); text-decoration: none;
+            font-size: 0.82rem; font-weight: 500; letter-spacing: 0.3px;
+            padding: 6px 14px; border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--gold); background: var(--gold-dim);
+        }
+        .nav-linkedin {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--gold); color: var(--navy); font-weight: 600;
+            font-size: 0.8rem; padding: 8px 18px; border-radius: 8px;
+            text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-linkedin:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(74,158,255,0.35); }
+        .nav-linkedin svg { width: 16px; height: 16px; }
+
+        .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+        .hamburger span {
+            display: block; width: 24px; height: 2px; background: var(--gold);
+            margin: 5px 0; border-radius: 2px; transition: 0.3s;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 120px 32px 80px;
+            background:
+                radial-gradient(ellipse 80% 60% at 70% 40%, rgba(74,158,255,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 20% 80%, rgba(59,130,246,0.04) 0%, transparent 50%),
+                var(--navy);
+        }
+        .hero-inner {
+            max-width: 1200px; margin: auto; width: 100%;
+            display: grid; grid-template-columns: 1fr 380px; gap: 80px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.4rem; font-weight: 800; line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        .hero-text h1 .gold { color: var(--gold); }
+        .hero-subtitle {
+            font-size: 1.1rem; color: var(--gold-light); font-weight: 500;
+            margin-bottom: 20px; letter-spacing: 0.3px;
+        }
+        .hero-desc {
+            font-size: 1rem; color: var(--white-dim); max-width: 560px;
+            margin-bottom: 36px; line-height: 1.8;
+        }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+        .hero-tag {
+            background: var(--gold-dim); color: var(--gold-light);
+            padding: 6px 16px; border-radius: 20px; font-size: 0.78rem;
+            font-weight: 500; border: 1px solid rgba(74,158,255,0.2);
+        }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--gold); color: var(--navy); font-weight: 700;
+            padding: 14px 32px; border-radius: 10px; text-decoration: none;
+            font-size: 0.92rem; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(74,158,255,0.3); }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: transparent; color: var(--gold);
+            border: 2px solid rgba(74,158,255,0.4);
+            padding: 12px 30px; border-radius: 10px; text-decoration: none;
+            font-size: 0.92rem; font-weight: 600;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .btn-outline:hover { background: var(--gold-dim); border-color: var(--gold); }
+
+        .hero-photo {
+            position: relative;
+        }
+        .hero-photo img {
+            width: 340px; height: 420px; object-fit: cover; object-position: top center;
+            border-radius: 20px;
+            border: 3px solid rgba(74,158,255,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        .hero-photo::before {
+            content: ''; position: absolute;
+            top: -10px; right: -10px; width: 100%; height: 100%;
+            border: 2px solid rgba(74,158,255,0.15); border-radius: 20px;
+            z-index: -1;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            background: var(--navy-light);
+            border-top: 1px solid rgba(74,158,255,0.1);
+            border-bottom: 1px solid rgba(74,158,255,0.1);
+            padding: 40px 32px;
+        }
+        .stats-inner {
+            max-width: 1200px; margin: auto;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; font-weight: 800; color: var(--gold);
+        }
+        .stat-label {
+            font-size: 0.82rem; color: var(--white-dim); margin-top: 4px;
+            font-weight: 500; letter-spacing: 0.3px;
+        }
+
+        /* ── SECTIONS ── */
+        section { padding: var(--section-gap) 32px; }
+        .section-inner { max-width: 1100px; margin: auto; }
+        .section-label {
+            display: inline-block; color: var(--gold); font-size: 0.78rem;
+            font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; font-weight: 700; margin-bottom: 48px;
+            line-height: 1.25;
+        }
+        .section-title .gold { color: var(--gold); }
+
+        /* ── ABOUT ── */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .about-text p { color: var(--white-dim); margin-bottom: 20px; font-size: 0.95rem; }
+        .about-highlights {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;
+        }
+        .highlight-card {
+            background: var(--navy-light); border-radius: 14px; padding: 24px;
+            border: 1px solid rgba(74,158,255,0.1);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .highlight-card:hover { border-color: rgba(74,158,255,0.3); transform: translateY(-2px); }
+        .highlight-card .icon {
+            width: 42px; height: 42px; border-radius: 10px;
+            background: var(--gold-dim); display: flex; align-items: center;
+            justify-content: center; margin-bottom: 14px; font-size: 1.2rem;
+        }
+        .highlight-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+        .highlight-card p { font-size: 0.8rem; color: var(--white-dim); line-height: 1.5; }
+
+        /* ── EDUCATION ── */
+        .edu-timeline { position: relative; padding-left: 40px; }
+        .edu-timeline::before {
+            content: ''; position: absolute; left: 14px; top: 0;
+            width: 2px; height: 100%; background: rgba(74,158,255,0.2);
+        }
+        .edu-item {
+            position: relative; margin-bottom: 32px;
+            background: var(--navy-light); border-radius: 14px; padding: 28px 30px;
+            border: 1px solid rgba(74,158,255,0.08);
+            transition: border-color 0.3s;
+        }
+        .edu-item:hover { border-color: rgba(74,158,255,0.25); }
+        .edu-item::before {
+            content: ''; position: absolute; left: -33px; top: 32px;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--gold); border: 3px solid var(--navy);
+        }
+        .edu-degree { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+        .edu-inst { color: var(--gold-light); font-size: 0.88rem; font-weight: 500; }
+        .edu-details { color: var(--white-dim); font-size: 0.82rem; margin-top: 4px; }
+
+        /* ── EXPERIENCE ── */
+        .exp-timeline { position: relative; padding-left: 40px; }
+        .exp-timeline::before {
+            content: ''; position: absolute; left: 14px; top: 0;
+            width: 2px; height: 100%; background: rgba(59,130,246,0.2);
+        }
+        .exp-item {
+            position: relative; margin-bottom: 36px;
+            background: var(--navy-light); border-radius: 14px; padding: 30px 32px;
+            border: 1px solid rgba(59,130,246,0.08);
+            transition: border-color 0.3s;
+        }
+        .exp-item:hover { border-color: rgba(59,130,246,0.25); }
+        .exp-item::before {
+            content: ''; position: absolute; left: -33px; top: 34px;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--accent); border: 3px solid var(--navy);
+        }
+        .exp-role { font-weight: 700; font-size: 1.1rem; margin-bottom: 2px; }
+        .exp-org { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
+        .exp-period {
+            font-size: 0.78rem; color: var(--white-dim); margin-top: 2px;
+            display: inline-block; background: var(--accent-dim);
+            padding: 3px 12px; border-radius: 12px; margin-bottom: 12px;
+        }
+        .exp-desc { color: var(--white-dim); font-size: 0.88rem; line-height: 1.7; }
+
+        /* ── PATENTS ── */
+        .patents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .patent-card {
+            background: var(--navy-light); border-radius: 14px; padding: 28px;
+            border: 1px solid rgba(74,158,255,0.08);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .patent-card:hover { border-color: rgba(74,158,255,0.25); transform: translateY(-3px); }
+        .patent-status {
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            padding: 4px 12px; border-radius: 12px; margin-bottom: 14px;
+        }
+        .patent-status.granted { background: rgba(34,197,94,0.15); color: #22c55e; }
+        .patent-status.applied { background: rgba(250,204,21,0.15); color: #facc15; }
+        .patent-card h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; line-height: 1.5; }
+        .patent-card .patent-no { font-size: 0.78rem; color: var(--white-dim); }
+
+        /* ── PUBLICATIONS ── */
+        .pub-list { display: flex; flex-direction: column; gap: 16px; }
+        .pub-item {
+            background: var(--navy-light); border-radius: 12px; padding: 24px 28px;
+            border: 1px solid rgba(74,158,255,0.06);
+            transition: border-color 0.3s;
+        }
+        .pub-item:hover { border-color: rgba(74,158,255,0.2); }
+        .pub-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; line-height: 1.5; }
+        .pub-journal { color: var(--gold-light); font-size: 0.82rem; font-weight: 500; }
+        .pub-meta { color: var(--white-dim); font-size: 0.78rem; margin-top: 4px; }
+        .pub-if {
+            display: inline-block; background: var(--gold-dim); color: var(--gold);
+            font-size: 0.72rem; font-weight: 700; padding: 2px 10px;
+            border-radius: 10px; margin-top: 8px;
+        }
+
+        /* ── AWARDS ── */
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .award-card {
+            background: var(--navy-light); border-radius: 14px; padding: 28px;
+            border: 1px solid rgba(74,158,255,0.08);
+            position: relative; overflow: hidden;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .award-card:hover { border-color: rgba(74,158,255,0.3); transform: translateY(-3px); }
+        .award-card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%; background: var(--gold);
+        }
+        .award-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 800; color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .award-card p { font-size: 0.88rem; color: var(--white-dim); line-height: 1.6; }
+
+        /* ── PROJECTS / INNOVATIONS ── */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .project-card {
+            background: var(--navy-light); border-radius: 14px; padding: 28px;
+            border: 1px solid rgba(59,130,246,0.08);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .project-card:hover { border-color: rgba(59,130,246,0.25); transform: translateY(-3px); }
+        .project-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 10px; line-height: 1.5; }
+        .project-sponsor {
+            display: inline-block; background: var(--accent-dim); color: var(--accent);
+            font-size: 0.75rem; font-weight: 600; padding: 4px 12px;
+            border-radius: 10px; margin-bottom: 10px;
+        }
+        .project-card p { font-size: 0.82rem; color: var(--white-dim); }
+
+        /* ── AFFILIATIONS ── */
+        .affil-list {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;
+        }
+        .affil-item {
+            display: flex; align-items: flex-start; gap: 14px;
+            background: var(--navy-light); border-radius: 12px;
+            padding: 20px 24px; border: 1px solid rgba(74,158,255,0.06);
+        }
+        .affil-item .bullet {
+            flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%;
+            background: var(--gold); margin-top: 7px;
+        }
+        .affil-item p { font-size: 0.88rem; color: var(--white-dim); }
+
+        /* ── INTERNATIONAL EXPOSURE ── */
+        .intl-section p { color: var(--white-dim); font-size: 0.95rem; margin-bottom: 24px; }
+        .country-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .country-tag {
+            background: var(--navy-light); color: var(--white-dim);
+            padding: 8px 18px; border-radius: 20px; font-size: 0.82rem;
+            font-weight: 500; border: 1px solid rgba(74,158,255,0.1);
+        }
+
+        /* ── CONTACT / CTA ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+            border-radius: 24px; padding: 60px; text-align: center;
+            border: 1px solid rgba(74,158,255,0.12);
+            margin: 0 auto; max-width: 1100px;
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem; font-weight: 700; margin-bottom: 16px;
+        }
+        .cta-section p { color: var(--white-dim); max-width: 600px; margin: 0 auto 32px; }
+        .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center; padding: 40px 32px;
+            border-top: 1px solid rgba(74,158,255,0.08);
+            color: var(--white-dim); font-size: 0.8rem;
+        }
+
+        /* ── FADE-IN ANIMATION ── */
+        .fade-in {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── SHOW MORE ── */
+        .show-more-btn {
+            display: block; margin: 32px auto 0; background: transparent;
+            border: 2px solid rgba(74,158,255,0.3); color: var(--gold);
+            padding: 12px 32px; border-radius: 10px; font-size: 0.88rem;
+            font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s;
+        }
+        .show-more-btn:hover { background: var(--gold-dim); border-color: var(--gold); }
+        .hidden-items { display: none; }
+        .hidden-items.show { display: contents; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 968px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .hero-text h1 { font-size: 2.6rem; }
+            .hero-photo { order: -1; justify-self: center; }
+            .hero-photo img { width: 260px; height: 320px; }
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-tags { justify-content: center; }
+            .hero-btns { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .stats-inner { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-linkedin { display: none; }
+            .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; width: 100%; background: rgba(10,22,40,0.97); padding: 20px; gap: 4px; border-bottom: 1px solid rgba(74,158,255,0.1); }
+            .nav-linkedin.open { display: inline-flex; margin: 12px 20px; }
+            .hamburger { display: block; }
+            .hero-text h1 { font-size: 2rem; }
+            .hero-subtitle { font-size: 0.95rem; }
+            .section-title { font-size: 1.8rem; }
+            .stats-inner { grid-template-columns: repeat(2, 1fr); }
+            .patents-grid, .awards-grid, .projects-grid { grid-template-columns: 1fr; }
+            .affil-list { grid-template-columns: 1fr; }
+            .cta-section { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">Dr. K. Rajkumar</a>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#patents">Patents</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#projects">R&amp;D</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#affiliations">Affiliations</a></li>
+        </ul>
+        <a href="https://www.linkedin.com/in/dr-rajkumar-kasilingam/" target="_blank" class="nav-linkedin" id="navLinkedin">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+        </a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <h1>Dr. <span class="gold">K. Rajkumar</span></h1>
+            <p class="hero-subtitle">Former Director, IRMRI (27 Years) &bull; Rubber Technologist &amp; Polymer Nanocomposite Expert &bull; Board Ready Leader</p>
+            <p class="hero-desc">A seasoned rubber industry professional driving R&amp;D leadership, technology indigenisation, patent-driven innovation, quality governance, and sustainable manufacturing across India's rubber and polymer ecosystem.</p>
+            <div class="hero-tags">
+                <span class="hero-tag">R&amp;D Strategy</span>
+                <span class="hero-tag">Indigenisation</span>
+                <span class="hero-tag">12 Patents</span>
+                <span class="hero-tag">35+ Publications</span>
+                <span class="hero-tag">QMS &amp; NABL</span>
+                <span class="hero-tag">BIS Chairman</span>
+                <span class="hero-tag">ISO TC 45 Expert</span>
+                <span class="hero-tag">ESG Advocate</span>
+            </div>
+            <div class="hero-btns">
+                <a href="https://www.linkedin.com/in/dr-rajkumar-kasilingam/" target="_blank" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    Connect on LinkedIn
+                </a>
+                <a href="#about" class="btn-outline">Explore Profile</a>
+            </div>
+        </div>
+        <div class="hero-photo">
+            <img src="IMG_7773.JPG" alt="Dr. K. Rajkumar">
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="stats-inner">
+        <div class="fade-in">
+            <div class="stat-num">27+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="fade-in">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Patents</div>
+        </div>
+        <div class="fade-in">
+            <div class="stat-num">35+</div>
+            <div class="stat-label">Publications</div>
+        </div>
+        <div class="fade-in">
+            <div class="stat-num">14</div>
+            <div class="stat-label">Awards</div>
+        </div>
+        <div class="fade-in">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">NABL Audits</div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-inner">
+        <span class="section-label">About</span>
+        <h2 class="section-title">Bridging <span class="gold">Science</span>, Industry &amp; <span class="gold">Sustainability</span></h2>
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <p>Dr. K. Rajkumar is a seasoned rubber industry professional and former Director of IRMRI, bringing 27 years of leadership experience in research, institutional development, quality governance, and sustainable manufacturing. As a Rubber Technologist and Polymer Nanocomposite expert, he has contributed extensively to advancing applied R&amp;D, technology indigenisation, and patent-driven innovation aimed at strengthening industrial competitiveness and self-reliance within the rubber and polymer sector.</p>
+                <p>Throughout his tenure at IRMRI, he played a key role in expanding the institution across multiple cities, strengthening industry&ndash;academia collaboration, and enabling practical technology transfer to manufacturing organizations. His work focuses on translating scientific research into scalable industrial solutions that improve productivity, reduce operational inefficiencies, and create measurable business value.</p>
+                <p>A recognized Quality Management Systems (QMS) leader and NABL Lead Assessor, he has guided organizations in building robust quality frameworks, enhancing compliance, and reducing the Cost of Poor Quality (COPQ). He strongly advocates ESG principles and circular economy practices, promoting resource efficiency, waste valorisation, and sustainable manufacturing models.</p>
+                <p>He has been actively contributing to national and international standardization initiatives as Chairman of BIS PCD Committees (13, 29 &amp; 30) and as an ISO TC 45 Expert, influencing standards that shape the future of the rubber industry at both the national and global level.</p>
+                <p>His distinguished career has been recognised through 14 prestigious awards and honours, including the Best Citizen of India Gold Medal, Bharat Seva Ratan Gold Medal, ISO TC 45 Long Service Award, ICAR Award for Outstanding Research, and the CII 4R Award for Excellence in Sustainable Waste Management, among others.</p>
+            </div>
+            <div class="about-highlights fade-in">
+                <div class="highlight-card">
+                    <div class="icon">&#x1F3ED;</div>
+                    <h4>R&amp;D Leadership</h4>
+                    <p>Led multi-city institutional expansion and advanced R&amp;D infrastructure development</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon">&#x1F3AF;</div>
+                    <h4>Indigenisation</h4>
+                    <p>Defence, nuclear, and critical sector technology indigenisation programs</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon">&#x2699;</div>
+                    <h4>Quality Systems</h4>
+                    <p>500+ NABL assessments, ISO 9001 &amp; ISO 17025 systems implementation</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="icon">&#x1F30D;</div>
+                    <h4>ESG &amp; Sustainability</h4>
+                    <p>Circular economy, waste valorisation &amp; sustainable manufacturing advocacy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: var(--navy-light);">
+    <div class="section-inner">
+        <span class="section-label">Education</span>
+        <h2 class="section-title">Academic <span class="gold">Foundation</span></h2>
+        <div class="edu-timeline">
+            <div class="edu-item fade-in">
+                <div class="edu-degree">e-MDP &mdash; Transformational Leadership</div>
+                <div class="edu-inst">XLRI, Jamshedpur &bull; Feb 2021 &ndash; Oct 2021</div>
+                <div class="edu-details">HRD-TL Weekend Online Program</div>
+            </div>
+            <div class="edu-item fade-in">
+                <div class="edu-degree">Ph.D. &mdash; Polymer Chemistry</div>
+                <div class="edu-inst">Bharathiar University, Coimbatore &bull; April 2015</div>
+                <div class="edu-details">Research carried out at IRMRA while working</div>
+            </div>
+            <div class="edu-item fade-in">
+                <div class="edu-degree">M.B.A. &mdash; Operations Management</div>
+                <div class="edu-inst">SMU, Manipal &bull; Sept 2013</div>
+                <div class="edu-details">Grade B &mdash; First Class (Distance Mode)</div>
+            </div>
+            <div class="edu-item fade-in">
+                <div class="edu-degree">M.Tech &mdash; Rubber Technology</div>
+                <div class="edu-inst">IIT Kharagpur &bull; Jan 1998</div>
+                <div class="edu-details">CGPA 8.45/10 &mdash; First Class</div>
+            </div>
+            <div class="edu-item fade-in">
+                <div class="edu-degree">M.Sc. &mdash; Chemical Sciences</div>
+                <div class="edu-inst">Central University, Pondicherry &bull; May 1996</div>
+                <div class="edu-details">CGPA 7.47/10 &mdash; First Class | GATE &amp; CSIR Qualified</div>
+            </div>
+            <div class="edu-item fade-in">
+                <div class="edu-degree">B.Sc. &mdash; Chemistry</div>
+                <div class="edu-inst">Bharathidasan University, Trichirappalli &bull; April 1994</div>
+                <div class="edu-details">81.6% &mdash; First Class with Distinction</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="section-inner">
+        <span class="section-label">Career Journey</span>
+        <h2 class="section-title">Professional <span class="gold">Experience</span></h2>
+        <div class="exp-timeline">
+            <div class="exp-item fade-in">
+                <div class="exp-role">S &amp; V Advisor</div>
+                <div class="exp-org">Trust ARS Rubber Pvt Ltd</div>
+                <div class="exp-period">Nov 2025 &ndash; Present</div>
+                <div class="exp-desc">Providing strategic advisory on rubber technology, quality systems, and business growth.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Full-Time Director (Second Tenure)</div>
+                <div class="exp-org">IRMRI, Thane</div>
+                <div class="exp-period">Sep 2022 &ndash; Sep 2025</div>
+                <div class="exp-desc">Led institutional consolidation and strategic growth by strengthening governance systems, financial sustainability, and national&ndash;international collaborations. Drove technology commercialization and innovation scaling while mentoring startups and MSMEs. Deepened leadership in ESG, circular economy, and standards development through BIS and ISO engagements. Secured several awards and intellectual properties including patents and publications.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Full-Time Director (First Tenure)</div>
+                <div class="exp-org">IRMRI, Thane &bull; Appointed with ACC Clearance</div>
+                <div class="exp-period">Mar 2016 &ndash; Mar 2022</div>
+                <div class="exp-desc">Led IRMRI's transformation through multi-city expansion, advanced R&amp;D infrastructure, and enhanced industry engagement. Drove indigenisation programs for defence, nuclear, and critical sectors while strengthening NABL-accredited testing and QMS frameworks. Established SPDC exclusively for defence research and achieved institutional financial self-sustainability.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Sr. Deputy Director &amp; Additional Charge as Director</div>
+                <div class="exp-org">IRMRI, Thane</div>
+                <div class="exp-period">Mar 2015 &ndash; Mar 2016</div>
+                <div class="exp-desc">Provided leadership continuity during organizational transition by overseeing operations, research programs, and stakeholder engagement. Ensured stability in financial management, governance practices, and strategic execution.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Senior Deputy Director / Scientist E</div>
+                <div class="exp-org">IRMRA, Thane</div>
+                <div class="exp-period">Jul 2013 &ndash; Mar 2015</div>
+                <div class="exp-desc">Led strategic R&amp;D planning and expansion of advanced testing and certification services. Guided large-scale technology indigenisation initiatives and contributed to national and international standards development through BIS and ISO committees.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Deputy Director / Scientist D</div>
+                <div class="exp-org">IRMRA, Thane</div>
+                <div class="exp-period">Jul 2010 &ndash; Jun 2013</div>
+                <div class="exp-desc">Managed multidisciplinary research programs focused on import substitution and indigenous development of rubber products for defence and infrastructure sectors. Supported NABL accreditation and quality governance implementation.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Assistant Director / Scientist C</div>
+                <div class="exp-org">IRMRA, Thane</div>
+                <div class="exp-period">Jul 2004 &ndash; Jun 2010</div>
+                <div class="exp-desc">Managed R&amp;D projects focused on indigenisation of critical rubber products for defence, nuclear, and strategic sectors. Successfully secured NABL accreditation, DGMS accreditation, CEMILAC certification, and BIS recognition. Executed the major rubber dam project under NAIP from Ministry of Agriculture.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Senior Scientific Officer / Scientist B</div>
+                <div class="exp-org">IRMRA, Thane</div>
+                <div class="exp-period">Mar 1999 &ndash; Jun 2004</div>
+                <div class="exp-desc">Conducted applied research in rubber and polymer technology involving material characterization, testing, and process improvement. Built strong foundations in scientific analysis and laboratory quality practices.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">Management Trainee &ndash; Process Control Officer</div>
+                <div class="exp-org">Synthetics &amp; Chemicals Ltd, Bareilly</div>
+                <div class="exp-period">Mar 1998 &ndash; Mar 1999</div>
+                <div class="exp-desc">Hands-on experience in SBR manufacturing through cold and hot emulsion polymerization. Responsible for process monitoring, quality consistency, and plant operations.</div>
+            </div>
+            <div class="exp-item fade-in">
+                <div class="exp-role">M.Tech Project Trainee</div>
+                <div class="exp-org">Fenner India Ltd, Madurai</div>
+                <div class="exp-period">Jun 1997 &ndash; Jan 1998</div>
+                <div class="exp-desc">Completed M.Tech project on Solid Woven Carcass Technology for conveyor belts, focusing on manufacturing processes, material construction, and performance evaluation.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PATENTS -->
+<section id="patents" style="background: var(--navy-light);">
+    <div class="section-inner">
+        <span class="section-label">Intellectual Property</span>
+        <h2 class="section-title"><span class="gold">12</span> Patents &mdash; Granted &amp; Applied</h2>
+        <div class="patents-grid">
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>Coconut Shell Extract (CNSE) as a Multifunctional Additive in Rubber Compound</h4>
+                <div class="patent-no">Patent No. 412419 &bull; Nov 2022</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>Design, Development and Manufacture of AKCC Type Elastomeric SV Mounts with Enhanced Life</h4>
+                <div class="patent-no">Patent No. 202041028201 &bull; Jul 2020</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>Use of Bio Product as Multi-effective Rubber Compounding Agent</h4>
+                <div class="patent-no">Patent No. 350542 &bull; Oct 2020</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>Bio-Based Sealant for Puncture-Proof Tire</h4>
+                <div class="patent-no">Patent No. 536266 &bull; Apr 2024</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>Hydraulic SV Mounts with Improved Vibration and Shock Isolation Characteristics</h4>
+                <div class="patent-no">Patent No. 509485 &bull; Feb 2024</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>Design, Development, and Fabrication of Flexible Booting</h4>
+                <div class="patent-no">Patent No. 423715 &bull; Mar 2023</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status granted">Granted</span>
+                <h4>A Method of Treatment of Silica with Turmeric</h4>
+                <div class="patent-no">Patent No. 547445 &bull; Aug 2024</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status applied">Applied</span>
+                <h4>Rubber Formulation Containing Polyol-Zinc Oxide Complex as Activator</h4>
+                <div class="patent-no">Appl. No. 202121027347 &bull; Jun 2021</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status applied">Applied</span>
+                <h4>Rubber Formulation Comprising Functionalized Coir Pith as Renewable Bio Filler</h4>
+                <div class="patent-no">Appl. No. 202221004945 &bull; Jan 2022</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status applied">Applied</span>
+                <h4>Tire Tread Compound &mdash; Method of Preparation and Manufacturing</h4>
+                <div class="patent-no">Appl. No. 202521014283 &bull; Feb 2025</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status applied">Applied</span>
+                <h4>Design Patent (Rubber Toys) &mdash; I</h4>
+                <div class="patent-no">Appl. No. 442922-001 &bull; Jan 2025</div>
+            </div>
+            <div class="patent-card fade-in">
+                <span class="patent-status applied">Applied</span>
+                <h4>Design Patent (Rubber Toys) &mdash; II</h4>
+                <div class="patent-no">Appl. No. 442915-001 &bull; Jan 2025</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+    <div class="section-inner">
+        <span class="section-label">Research Output</span>
+        <h2 class="section-title">Selected <span class="gold">Publications</span></h2>
+        <div class="pub-list">
+            <div class="pub-item fade-in">
+                <div class="pub-title">Failure Analysis cum Review of Specification for Development of Flexible Rubber Diaphragm used in Military Aircraft</div>
+                <div class="pub-journal">International Journal of Research in Engineering and Applied Sciences</div>
+                <div class="pub-meta">Vol. 10, Issue 12, December 2020</div>
+                <span class="pub-if">IF: 7.196</span>
+            </div>
+            <div class="pub-item fade-in">
+                <div class="pub-title">Synthesis and Chemical Modification of Crystalline Nanocellulose to Reinforce Natural Rubber Composites</div>
+                <div class="pub-journal">Polymers for Advanced Technologies</div>
+                <div class="pub-meta">Vol. 31, Issue 12, pp 3059-3069, 2020</div>
+                <span class="pub-if">IF: 2.578</span>
+            </div>
+            <div class="pub-item fade-in">
+                <div class="pub-title">In Situ Zirconia: A Superior Reinforcing Filler for High Performance Nitrile Rubber Composites</div>
+                <div class="pub-journal">ACS Omega</div>
+                <div class="pub-meta">Vol. 5, 14, pp 7751&ndash;7761, 2020</div>
+                <span class="pub-if">IF: 2.87</span>
+            </div>
+            <div class="pub-item fade-in">
+                <div class="pub-title">Synthesis and Characterization of Phenol Furfural Resin from Moringa Oleifera Gum and Biophenol &mdash; Application in SBR</div>
+                <div class="pub-journal">Industrial &amp; Engineering Chemistry Research</div>
+                <div class="pub-meta">58, 40, pp 18519&ndash;18532, 2019</div>
+            </div>
+            <div class="pub-item fade-in">
+                <div class="pub-title">Evolution of Coefficient of Friction Between Tire and Pavement Under Wet Conditions Using Surface Free Energy Technique</div>
+                <div class="pub-journal">Construction and Building Materials</div>
+                <div class="pub-meta">Vol. 204, pp 105-112, 2019</div>
+                <span class="pub-if">IF: 4.419</span>
+            </div>
+            <div class="pub-item fade-in">
+                <div class="pub-title">Incorporation of Titania Nanoparticles in Elastomer Matrix to Develop Highly Reinforced Multifunctional SSBR Composites</div>
+                <div class="pub-journal">Polymer</div>
+                <div class="pub-meta">Vol. 162, pp 1-10, 2019</div>
+                <span class="pub-if">IF: 4.231</span>
+            </div>
+            <div class="pub-item fade-in" id="pubHidden1" style="display:none;">
+                <div class="pub-title">A Potential Utilization of End-of-Life Tyres as Recycled Carbon Black in EPDM Rubber</div>
+                <div class="pub-journal">Waste Management</div>
+                <div class="pub-meta">74, pp 110-122, 2018</div>
+                <span class="pub-if">IF: 5.448</span>
+            </div>
+            <div class="pub-item fade-in" id="pubHidden2" style="display:none;">
+                <div class="pub-title">A Unique Application of the Second Order Derivative of FTIR&ndash;ATR Spectra for Compositional Analyses of NR and CR Blends</div>
+                <div class="pub-journal">Polymer Testing</div>
+                <div class="pub-meta">Vol. 62, pp 447-453, 2017</div>
+                <span class="pub-if">IF: 3.275</span>
+            </div>
+            <div class="pub-item fade-in" id="pubHidden3" style="display:none;">
+                <div class="pub-title">Chitosan Composites Reinforced with Nanostructured Waste Fly Ash</div>
+                <div class="pub-journal">Journal of Material Cycles and Waste Management</div>
+                <div class="pub-meta">19, pp 870&ndash;883, 2017</div>
+                <span class="pub-if">IF: 1.974</span>
+            </div>
+            <div class="pub-item fade-in" id="pubHidden4" style="display:none;">
+                <div class="pub-title">Eco-Friendly Rubber-Textile Composites for Construction of Rubber Dam in Watersheds Application</div>
+                <div class="pub-journal">International Journal of Advanced Research in Engineering and Technology</div>
+                <div class="pub-meta">Vol. 5, Issue 2, pp 128, 2014</div>
+                <span class="pub-if">IF: 5.84</span>
+            </div>
+            <div class="pub-item fade-in" id="pubHidden5" style="display:none;">
+                <div class="pub-title">Mechanical, Thermal, Electrical and Morphology Characterization of EPDM-Nanoclay Composites</div>
+                <div class="pub-journal">Chemical Science Transactions</div>
+                <div class="pub-meta">Vol. 2, pp 1042-1048, 2013</div>
+            </div>
+            <div class="pub-item fade-in" id="pubHidden6" style="display:none;">
+                <div class="pub-title">Dispersion Studies of Nanosilica in NBR Based Polymer Nanocomposite</div>
+                <div class="pub-journal">Rasayan Journal of Chemistry</div>
+                <div class="pub-meta">Vol. 6, No. 2, pp 122-133, 2013</div>
+                <span class="pub-if">IF: 1.303</span>
+            </div>
+        </div>
+        <button class="show-more-btn" onclick="togglePublications(this)">Show More Publications</button>
+        <p style="text-align:center; color:var(--white-dim); font-size:0.82rem; margin-top:16px;">Plus 2 book chapters and 25+ conference/seminar presentations worldwide</p>
+    </div>
+</section>
+
+<!-- SPONSORED PROJECTS -->
+<section id="projects" style="background: var(--navy-light);">
+    <div class="section-inner">
+        <span class="section-label">R&amp;D Projects</span>
+        <h2 class="section-title">Sponsored <span class="gold">Research</span> &amp; Innovation</h2>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Textiles</div>
+                <h4>Tyre Tread Compound Using Graphene for Reducing Rolling Resistance &amp; Improving Fuel Efficiency</h4>
+                <p>Development using Graphene in combination with Carbon &amp; Silica as reinforcing filler (3 years, 2022)</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Textiles</div>
+                <h4>Electro-Spun Carbon Fibers Using Bio-Waste for Energy Storage</h4>
+                <p>Development of advanced carbon fibers from bio-waste for energy storage applications (3 years, 2022)</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Textiles</div>
+                <h4>High-Performance Woven Protective &amp; Seamless Knitted Gloves for Industrial Uses</h4>
+                <p>Development of industrial-grade protective gloves (3 years, 2023)</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Chemicals &amp; Fertilizers</div>
+                <h4>Centre of Excellence for Design &amp; Development of Value-Added Rubber Toys</h4>
+                <p>Setting up a CoE for rubber and allied finished product toys (DCPC, 3 years, 2023)</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Science &amp; Technology</div>
+                <h4>Commercial Utilization of End-of-Life Tyres Using Integrated Technology</h4>
+                <p>Producing high value chemicals and fuel from waste tyres (DST, 3 years, 2023)</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Defence</div>
+                <h4>Import Substitution &amp; Indigenization of Strategic Rubber Products</h4>
+                <p>Critical defence sector self-reliance initiative (2023)</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top:60px; margin-bottom:28px; font-family:'Playfair Display',serif; font-size:1.5rem;">Key <span class="gold">Innovations</span> &amp; Technology Developed</h3>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-sponsor">World Bank</div>
+                <h4>Rubber Dam Technology</h4>
+                <p>Consortium project for watershed management applications</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">World Bank</div>
+                <h4>Bio Filler Technology for Rubber Industry</h4>
+                <p>Consortium project advancing sustainable rubber compounding</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Nuclear Sector</div>
+                <h4>Polymer Bootings &amp; Gauntlets</h4>
+                <p>Indigenised for nuclear applications under Make in India initiative</p>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-sponsor">Ministry of Defence</div>
+                <h4>Rubber-to-Metal Bonded Shock Vibration Mounts &amp; Hydraulic Mounts</h4>
+                <p>Multiple sizes developed for defence applications &mdash; Make in India / Indigenisation</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+    <div class="section-inner">
+        <span class="section-label">Recognition</span>
+        <h2 class="section-title"><span class="gold">14</span> Awards &amp; Honours</h2>
+        <div class="awards-grid">
+            <div class="award-card fade-in">
+                <div class="award-year">2025</div>
+                <p>KM Philips Gold Medal Award for IRMRI under his leadership</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2025</div>
+                <p>CII 4R Awards 2024 for Excellence in Innovative Solutions for Sustainable Waste Management</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2021</div>
+                <p>Fellow of the Textile Association (FTA) Award by The Textile Association (India)</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2019</div>
+                <p>ISO TC 45 &ndash; Long Service Award for contribution to international standardization</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2019</div>
+                <p>UPL Smt. Sandra R Shroff Chemcon Distinguished Speaker Award by Indian Institute of Chemical Engineers</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2017</div>
+                <p>Best Citizen of India Gold Medal Award from GEPRA</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2016</div>
+                <p>Bharat Seva Ratan Gold Medal from GEPRA</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2016</div>
+                <p>ICAR Award for Outstanding Interdisciplinary Research in Agricultural &amp; Allied Sciences</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2014</div>
+                <p>Appreciation from President, Japan Standardization Committee at JRMA Seminar, Tokyo</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2012</div>
+                <p>NAIP Award for successful execution of Rubber Dam project from ICAR, Ministry of Agriculture</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2012</div>
+                <p>Appreciation from Nuclear Recycle Board, BARC for Indigenization Project</p>
+            </div>
+            <div class="award-card fade-in">
+                <div class="award-year">2012</div>
+                <p>IRMRA Meritorious Cash Award</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AFFILIATIONS -->
+<section id="affiliations" style="background: var(--navy-light);">
+    <div class="section-inner">
+        <span class="section-label">Professional Bodies</span>
+        <h2 class="section-title"><span class="gold">Affiliations</span> &amp; Memberships</h2>
+        <div class="affil-list">
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Chairman</strong> &mdash; BIS / PCD 13, PCD 29 &amp; PCD 30</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>International Technical Expert</strong> &mdash; ISO TC 45</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>NABL Lead Assessor</strong> &mdash; Lab Accreditation as per ISO/IEC 17025</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Associate Member</strong> &mdash; Institute of Engineers [AMIE (Chem.)]</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Secretary</strong> &mdash; ASM International India Chapter</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Member</strong> &mdash; AIRIA &amp; Indian Rubber Institute (IRI)</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Member</strong> &mdash; Various BIS Committees (PCDC, TED-7, ME-17, PGD 40)</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>PhD Guide &amp; Examiner</strong> &mdash; Multiple universities</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Board of Studies Member</strong> &mdash; Somaiya University, Mumbai</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Life &amp; Founder Member</strong> &mdash; National Fiber Society</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Joint Secretary</strong> &mdash; Quality Forum</p>
+            </div>
+            <div class="affil-item fade-in">
+                <div class="bullet"></div>
+                <p><strong>Past GC Member</strong> &mdash; RSDC (Rubber Skill Development Council)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INTERNATIONAL EXPOSURE -->
+<section id="international">
+    <div class="section-inner">
+        <span class="section-label">Global Footprint</span>
+        <h2 class="section-title">International <span class="gold">Exposure</span></h2>
+        <div class="intl-section fade-in">
+            <p>Widely traveled multiple times to various countries in the capacity as international expert and trainer, contributing to global standardization, knowledge sharing, and technology collaboration.</p>
+            <div class="country-tags">
+                <span class="country-tag">&#x1F1FA;&#x1F1F8; USA</span>
+                <span class="country-tag">&#x1F1E9;&#x1F1EA; Germany</span>
+                <span class="country-tag">&#x1F1EB;&#x1F1F7; France</span>
+                <span class="country-tag">&#x1F1EE;&#x1F1F9; Italy</span>
+                <span class="country-tag">&#x1F1EF;&#x1F1F5; Japan</span>
+                <span class="country-tag">&#x1F1E7;&#x1F1EA; Belgium</span>
+                <span class="country-tag">&#x1F1F3;&#x1F1F1; Netherlands</span>
+                <span class="country-tag">&#x1F1E8;&#x1F1F3; China</span>
+                <span class="country-tag">&#x1F1F9;&#x1F1ED; Thailand</span>
+                <span class="country-tag">&#x1F1F2;&#x1F1FE; Malaysia</span>
+                <span class="country-tag">&#x1F1FB;&#x1F1F3; Vietnam</span>
+                <span class="country-tag">&#x1F1FF;&#x1F1E6; South Africa</span>
+                <span class="country-tag">&#x1F1EC;&#x1F1F9; Guatemala</span>
+                <span class="country-tag">&#x1F1EE;&#x1F1E9; Indonesia</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section style="padding: 80px 32px;">
+    <div class="cta-section fade-in">
+        <h2>Let's <span class="gold">Collaborate</span></h2>
+        <p>Open to consulting, mentoring, advisory board roles, R&amp;D strategy, quality governance, sustainability transformation, and industry development initiatives.</p>
+        <div class="cta-btns">
+            <a href="https://www.linkedin.com/in/dr-rajkumar-kasilingam/" target="_blank" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                Connect on LinkedIn
+            </a>
+            <a href="mailto:rajkumar@example.com" class="btn-outline">Send a Message</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 Dr. K. Rajkumar. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('navLinkedin').classList.toggle('open');
+}
+
+function togglePublications(btn) {
+    const hidden = document.querySelectorAll('[id^="pubHidden"]');
+    const showing = hidden[0].style.display !== 'none';
+    hidden.forEach(el => el.style.display = showing ? 'none' : '');
+    btn.textContent = showing ? 'Show More Publications' : 'Show Less';
+    if (!showing) {
+        hidden.forEach(el => el.classList.add('visible'));
+    }
+}
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+});
+</script>
+</body>
+</html>
